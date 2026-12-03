@@ -1,0 +1,24 @@
+<group name="custom_soc_lab,">
+
+  <!-- Encoded PowerShell execution: Sysmon process creation -->
+  <rule id="100103" level="12">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)powershell\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(-enc|-encodedcommand)</field>
+    <description>SOC Lab: Encoded PowerShell Command Executed</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Controlled outbound connection test on TCP/8080 -->
+  <rule id="100104" level="12">
+    <if_sid>61605</if_sid>
+    <field name="win.eventdata.destinationPort">^8080$</field>
+    <description>SOC Lab: Outbound TCP Connection to Test Port 8080</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+</group>

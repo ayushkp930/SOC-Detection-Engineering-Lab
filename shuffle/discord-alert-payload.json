@@ -1,0 +1,3 @@
+{
+  "content": "🚨 **SOC ALERT**\n**Rule ID:** $exec.rule_id\n**Alert:** $exec.title\n**Severity:** $exec.severity\n**Time:** $exec.timestamp"
+}
